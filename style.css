@@ -1,0 +1,178 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Roboto', sans-serif; background: #fdf8f2; color: #3a3a3a; scroll-behavior: smooth; transition: 0.3s; }
+
+body.dark-mode { background: #3a3a3a; color: #fdf8f2; }
+body.dark-mode .navbar { background: #2b2b2b; }
+body.dark-mode .filter-section button { background: #2b2b2b; color: #fdf8f2; border-color: #d4cfc4; }
+body.dark-mode .product-card { background: #2b2b2b; color: #fdf8f2; }
+body.dark-mode footer { background: #2b2b2b; color: #fdf8f2; }
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e8d8c3;
+    color: #3a3a3a;
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.navbar .logo { font-size: 1.8em; font-weight: bold; }
+.nav-links { list-style: none; display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+.nav-links li a, #dark-mode-toggle { color: #3a3a3a; text-decoration: none; font-weight: 500; cursor: pointer; background: none; border: none; }
+#search-bar { padding: 5px 10px; border-radius: 5px; border: 1px solid #d4cfc4; outline: none; }
+
+.hamburger { display: none; cursor: pointer; font-size: 1.5em; }
+
+.home-section {
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.4);
+    padding: 30px 50px;
+    border-radius: 15px;
+}
+
+.home-slider-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    z-index: 1;
+}
+.home-slider-bg.active {
+    opacity: 1;
+}
+
+.filter-section { text-align: center; margin: 20px 0; }
+.filter-section button { background: #fffaf5; border: 1px solid #d8c6af; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 5px; transition: 0.3s; color: #3a3a3a; }
+.filter-section button:hover { background: #d8c6af; color: #fff; }
+
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fffaf5;
+    border-radius: 15px;
+    padding: 15px;
+    width: 250px;
+    transition: 0.3s;
+    cursor: pointer;
+    text-align: center;
+}
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+.product-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 10px; }
+.product-card h3 { margin: 10px 0 5px; }
+.product-card p { margin: 5px 0; color: #5a5a5a; }
+.product-card button { background: #d8c6af; border: none; padding: 10px 15px; color: #3a3a3a; cursor: pointer; border-radius: 5px; transition: 0.3s; }
+.product-card button:hover { background: #cbb79d; }
+
+.wishlist { position: absolute; top: 10px; right: 10px; font-size: 1.5em; color: #d8c6af; cursor: pointer; }
+.wishlist.active { color: #e07b7b; }
+
+
+.popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999; }
+.popup-content { background: #fffaf5; padding: 20px; border-radius: 15px; width: 350px; text-align: center; position: relative; }
+.popup-content img { width: 100%; border-radius: 15px; object-fit: cover; height: 250px; }
+.popup-content h3 { margin: 10px 0; }
+.popup-content p { margin: 5px 0; }
+.popup-content button { margin: 5px; background:#d8c6af; color:#3a3a3a; border:none; border-radius:5px; padding:8px 12px; cursor:pointer; transition:0.3s;}
+.popup-content button:hover { background:#cbb79d; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 1.5em; cursor: pointer; color:#3a3a3a; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #d8c6af; color: #3a3a3a; padding: 12px 20px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; z-index: 2000; }
+.toast.show { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 992px) {
+    .nav-links { display: none; flex-direction: column; width: 100%; background: #e8d8c3; position: absolute; top: 60px; left: 0; padding: 20px; }
+    .nav-links.show { display: flex; }
+    .hamburger { display: block; }
+    #search-bar { width: 100%; margin: 10px 0; }
+}
+@media (max-width: 600px) { .product-card { width: 200px; } }
+
+.section-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; text-align: left; }
+
+.about-section { background: #f8eee4; color: #3a3a3a; }
+
+.contact-section { background: #f3e8de; color: #3a3a3a; }
+.contact-section a { color: #d8c6af; text-decoration: none; font-weight: 500; }
+.contact-section a:hover { text-decoration: underline; }
+
+footer { background: #e8d8c3; color: #3a3a3a; padding: 30px 20px; text-align: center; border-top: 1px solid #d8c6af; }
+footer a { color: #3a3a3a; text-decoration: none; margin: 0 5px; font-weight: 500; }
+footer a:hover { color: #d8c6af; }
+
+@media (max-width: 768px) { .section-container { padding: 30px 15px; } footer { padding: 20px 10px; font-size: 0.9em; } }
+.sort-section select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #d8c6af;
+    cursor: pointer;
+    outline: none;
+    font-size: 1em;
+    background: #fffaf5;
+    color: #3a3a3a;
+    transition: 0.3s;
+}
+
+.sort-section select:hover {
+    background: #d8c6af;
+    color: #fff;
+}
+
+.product-card {
+    position: relative; 
+}
+
+.quick-view-btn {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: #d8c6af;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+    color: #3a3a3a;
+    font-weight: bold;
+}
+.product-card:hover .quick-view-btn {
+    opacity: 1;
+}
+
+.quick-view-btn:hover {
+    background: #cbb79d;
+    color: #fff;
+}

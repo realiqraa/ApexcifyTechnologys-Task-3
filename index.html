@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Modern E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ShopEase</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><input type="text" id="search-bar" placeholder="Search products..." oninput="searchProducts()"></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Cart (<span id="cart-count">0</span>)</a></li>
+            <li><button id="dark-mode-toggle">🌙</button></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMobileMenu()">☰</div>
+    </nav>
+  
+    <section id="home" class="section home-section">
+        <div class="home-slider-bg" id="slide1"></div>
+        <div class="home-slider-bg" id="slide2"></div>
+        <div class="home-content">
+            <h1>Welcome to ShopEase</h1>
+            <p>Explore the latest trends</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('clothes')">Clothes</button>
+        <button onclick="filterProducts('shoes')">Shoes</button>
+        <button onclick="filterProducts('bags')">Bags</button>
+    </section>
+    <div class="sort-section" style="text-align:center; margin-bottom:15px;">
+    <label for="sort-dropdown">Sort By: </label>
+    <select id="sort-dropdown" onchange="sortProducts()">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating">Rating</option>
+        <option value="alphabetical">Alphabetical</option>
+    </select>
+</div>
+    
+    <section id="products" class="product-section">
+        <div class="product-container" id="product-container">
+        </div>
+    </section>
+
+    <section id="about" class="section about-section">
+        <div class="section-container">
+            <h2>About ShopEase</h2>
+            <p>
+                ShopEase provides top-quality clothes, shoes, and bags with a seamless shopping experience. 
+                Browse, shop, and enjoy premium products with modern design and features.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <h2>Contact Us</h2>
+            <p>Email: <a href="mailto:support@shopease.com">support@shopease.com</a></p>
+            <p>Phone: +123 456 7890</p>
+            <p>Address: 123 Fashion Street, City, Country</p>
+        </div>
+    </section>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup()">&times;</span>
+            <img id="popup-img" src="" alt="">
+            <h3 id="popup-title"></h3>
+            <p id="popup-owner"></p>
+            <p id="popup-price"></p>
+            <p id="popup-rating"></p>
+            <button onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Product added to cart!</div>
+
+    <script src="script.js"></script>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 ShopEase. All rights reserved.</p>
+            <p>Follow us on 
+                <a href="#">Instagram</a> | 
+                <a href="#">Facebook</a> | 
+                <a href="#">Twitter</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
